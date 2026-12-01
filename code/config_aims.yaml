@@ -1,0 +1,22 @@
+# AIMS training configuration (Table 6 of the manuscript)
+image_size: [224, 224]
+image_feature_vector: [7, 7, 2048]   # ResNet-152 output, projected to d=768 by 1x1 conv
+batch_size: 4
+learning_rate: 1.0e-5
+attention_heads: 2
+dropout: 0.3
+optimizer: Adam
+loss: CrossEntropyLoss
+hidden_dim_d: 768
+text_encoder: bert-base-uncased      # 12 layers, text branch
+aspect_encoder: bert-base-uncased    # 12 layers, aspect branch (independent, no sharing)
+image_encoder: resnet152
+early_stopping:
+  metric: [val_accuracy, val_macro_f1]
+  patience_epochs: 10
+encoder_depth_selection:
+  candidates: [0, 1, 2, 3, 4, 6]
+  criterion: highest validation macro-F1
+  selected: 4
+seeds: [0, 1, 2, 3, 4]
+split_ratio: [8, 1, 1]
